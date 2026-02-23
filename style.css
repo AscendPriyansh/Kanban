@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    --primary-bg-color : #0b0b0b;
+    --secondary-bg-color : #202020;
+    --primary-border-color : #D6D5C9;
+    --primary-text-color : #eeeeee;
+    --primary-btn-color : #ce0000;
+
+    --margin-2xl : 2rem;
+    --padding-2xl : 2rem;
+    --padding-xl : 1.5rem;
+    --padding-l : 0.5rem;
+
+    --text-size-xl : 1.5rem;
+
+    --border-radius-xl : 1rem;
+    --border-radius-l : 0.75rem;
+}
+
+body {
+    background-color: var(--primary-bg-color);
+    color: var(--primary-text-color);
+}
+
+.main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.main .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: var(--margin-2xl);
+}
+
+.navbar .heading {
+    font-size: var(--text-size-xl);
+    font-weight: 600;
+}
+
+.navbar .addtask {
+    font-size: var(--text-size-l);
+    padding: var(--padding-l);
+    border-radius: var(--border-radius-l);
+    border: 1px solid var(--primary-text-color);
+    cursor: pointer;
+}
+
+.board {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--padding-2xl);
+    gap: 20px;
+    background-color: #1d1919;
+    flex-grow: 1;
+}
+
+.task-column {
+    background-color: #202020;
+    flex-grow: 1;
+    border-radius: var(--border-radius-xl);
+    padding:  var(--border-radius-xl);
+    transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.task-column .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--padding-xl);
+}
+
+.board .task-column .content {
+    padding: 20px;
+    background-color: black;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    cursor: grab;
+    margin-bottom: 8px;
+}
+
+.board .task-column.hover-over {
+    scale: 1.05;
+    border: 2px dashed var(--primary-border-color);
+}
+
+.board .task-column .content button {
+    background-color: red;
+    border-style: none;
+    border-radius:4px;
+    padding: 6px 10px;
+    margin-top: 10px;
+    align-self: flex-end;
+    cursor: pointer;
+}
+
+.deleteBtn {
+    background-color: red;
+    border-style: none;
+    border-radius:4px;
+    padding: 6px 10px;
+    margin-top: 10px;
+    align-self: flex-end;
+    cursor: pointer;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+} 
+
+.modal .bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.modal .center {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 2;
+    background-color: #0b0b0b;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.modal input, .modal textarea {
+    background-color: #333232;
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+    color: white;
+    outline: none;
+}
+
+.modal button {
+    padding: 10px;
+    border: none;
+    background-color: #ce0000;
+    border-radius: 10px;
+    color: white;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.modal.active {
+    display: flex;
+}
+
+

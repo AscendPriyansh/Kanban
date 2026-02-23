@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div class="logo heading">Eleven</div>
+            <div class="addtask heading" id="toggle-modal">Add Task</div>
+        </div>
+
+        <div class="board">
+            <div id="todo" class="task-column">
+                <div class="heading">
+                    <div class="left">To Do</div>
+                    <div class="right">Count</div>
+                </div>
+                <!-- <div draggable="true" class="content">
+                    <h2>Task</h2>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                    <button>Delete</button>
+                </div> -->
+            </div>
+
+            <div id="progress" class="task-column">
+                <div class="heading">
+                    <div class="left">In Progress</div>
+                    <div class="right">Count</div>
+                </div>
+            </div>
+
+            <div id="done" class="task-column">
+                <div class="heading">
+                    <div class="left">Completed</div>
+                    <div class="right">Count</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal add-new-task">
+        <div class="bg"></div>
+        <div class="center">
+        <input type="text" placeholder="Task Title" id="tasktitle">
+        <textarea placeholder="Task Description" id="taskdescription"></textarea>
+        <button id="add-new-task" class="add-task-btn">Add Task</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
